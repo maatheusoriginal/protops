@@ -122,7 +122,8 @@ export async function ProjectPage({ locale, citySlug, projectSlug }: { locale: L
     .slice(0, 3);
   const projectWhatsapp = getWhatsAppUrl(locale, project.name, city.name);
   const currentPath = `/${city.slug}/${project.slug}`;
-  const embedUrl = remoteProject?.videoUrl ? videoEmbedUrl(remoteProject.videoUrl) : null;
+  const projectVideo = baseProject?.video ?? remoteProject?.videoUrl;
+  const embedUrl = projectVideo ? videoEmbedUrl(projectVideo) : null;
   const parsedPrice = parseProjectPrice(remoteProject?.priceLabel ?? "");
   let exchangeRates = null;
   if (remoteProject?.priceLabel.startsWith("@price:") && locale !== "pt" && parsedPrice.mode !== "consultation") {
@@ -141,13 +142,13 @@ export async function ProjectPage({ locale, citySlug, projectSlug }: { locale: L
 
   return (
     <main className="project-page"><SiteHeader locale={locale} currentPath={currentPath} whatsappHref={projectWhatsapp} />
-      <section className="project-hero"><img src={project.image} alt={`${copy.common.projectImage} ${project.name}`} /><div className="page-hero-shade" /><div className="site-shell project-hero-content"><Link href={localePath(locale, `/${city.slug}`)} className="back-link"><ArrowLeft aria-hidden="true" /> {copy.project.back} {city.name}</Link><p className="eyebrow eyebrow-light">{project.label}</p><h1>{project.name}</h1><p className="project-hero-location"><MapPin aria-hidden="true" /> {city.name}, {copy.common.state}</p>{remoteProject?.videoUrl && <a href="#video" className="project-watch-video"><PlayCircle aria-hidden="true" /> {details.watchVideo}</a>}</div></section>
+      <section className="project-hero"><img src={project.image} alt={`${copy.common.projectImage} ${project.name}`} /><div className="page-hero-shade" /><div className="site-shell project-hero-content"><Link href={localePath(locale, `/${city.slug}`)} className="back-link"><ArrowLeft aria-hidden="true" /> {copy.project.back} {city.name}</Link><p className="eyebrow eyebrow-light">{project.label}</p><h1>{project.name}</h1><p className="project-hero-location"><MapPin aria-hidden="true" /> {city.name}, {copy.common.state}</p>{projectVideo && <a href="#video" className="project-watch-video"><PlayCircle aria-hidden="true" /> {details.watchVideo}</a>}</div></section>
 
       <section className="section project-overview"><div className="site-shell project-overview-grid"><div><p className="eyebrow">{copy.project.overview}</p><h2>{project.summary}</h2></div><div className="project-description"><p>{project.description}</p><ul>{project.features.map((feature) => <li key={feature}><Check aria-hidden="true" /> {feature}</li>)}</ul><Button asChild size="lg" className="button-red"><a href={projectWhatsapp} target="_blank" rel="noreferrer"><MessageCircle aria-hidden="true" /> {copy.project.request}</a></Button></div></div></section>
 
       <section className="project-facts-section"><div className="site-shell"><p className="eyebrow">{details.details}</p><div className="project-facts-grid"><article><span>01</span><small>{details.profile}</small><strong>{project.label}</strong></article><article><span>02</span><small>{details.location}</small><strong>{remoteProject?.address || `${city.name}, MG`}</strong></article><article><span>03</span><small>{thirdFact.label}</small><strong>{thirdFact.value}</strong></article><article><span>04</span><small>{details.availability}</small><strong>{displayPrice}</strong></article></div>{remoteProject?.mapUrl && <a className="project-map-link" href={remoteProject.mapUrl} target="_blank" rel="noreferrer"><MapPin /> {details.openMap} <ArrowUpRight /></a>}</div></section>
 
-      {remoteProject?.videoUrl && <section id="video" className="section project-video-section"><div className="site-shell"><div className="section-heading split-heading"><div><p className="eyebrow">{details.videoEyebrow}</p><h2>{details.videoTitle}</h2></div><PlayCircle aria-hidden="true" /></div><div className="project-video-frame">{embedUrl ? <iframe src={embedUrl} title={`${details.videoTitle} ${project.name}`} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen /> : <video src={remoteProject.videoUrl} controls playsInline preload="metadata" poster={project.image} />}</div></div></section>}
+      {projectVideo && <section id="video" className="section project-video-section"><div className="site-shell"><div className="section-heading split-heading"><div><p className="eyebrow">{details.videoEyebrow}</p><h2>{details.videoTitle}</h2></div><PlayCircle aria-hidden="true" /></div><div className="project-video-frame">{embedUrl ? <iframe src={embedUrl} title={`${details.videoTitle} ${project.name}`} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen /> : <video src={projectVideo} controls playsInline preload="metadata" poster={project.image} />}</div></div></section>}
 
       <section className="section project-gallery-section"><div className="site-shell"><div className="section-heading split-heading"><div><p className="eyebrow">{details.galleryEyebrow}</p><h2>{details.galleryTitle}</h2></div><p>{details.galleryText}</p></div><ProjectGallery images={galleryImages} projectName={project.name} labels={details.galleryLabels} /><p className="media-note">{copy.project.note}</p></div></section>
 
@@ -161,3 +162,4 @@ export async function ProjectPage({ locale, citySlug, projectSlug }: { locale: L
     </main>
   );
 }
+
