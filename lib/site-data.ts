@@ -109,9 +109,9 @@ export const projects: Project[] = [
     gallery: ["/media/projects/vigilato-pereira/1.webp", "/media/projects/vigilato-pereira/2.webp", "/media/projects/vigilato-pereira/3.webp"],
   },
   {
-    slug: "aeroporto", name: "Aeroporto", city: "uberlandia", label: "Desenvolvimento urbano",
-    image: "/media/aeroporto.webp", summary: "Uma área estratégica registrada em diferentes ângulos.",
-    description: "O projeto Aeroporto integra o portfólio Pro-Tops em Uberlândia, com fotos e vídeos aéreos que contextualizam a área e seus acessos.",
+    slug: "aeroporto", name: "Comercial Aeroporto", city: "uberlandia", label: "Desenvolvimento comercial",
+    image: "/media/aeroporto.webp", summary: "Uma área comercial estratégica registrada em diferentes ângulos.",
+    description: "O Comercial Aeroporto integra o portfólio Pro-Tops em Uberlândia, com fotos e vídeos aéreos que contextualizam a área, o aeroporto e seus acessos.",
     features: ["Fotos e vídeos de drone", "Visão dos acessos", "Informações sob consulta"],
     gallery: ["/media/projects/aeroporto/2.webp", "/media/projects/aeroporto/3.webp"],
   },
@@ -155,4 +155,5 @@ export const projects: Project[] = [
 export const getCity = (slug: string) => cities.find((city) => city.slug === slug);
 export const getCityProjects = (city: string) => projects.filter((project) => project.city === city);
 export const getProject = (city: string, slug: string) => projects.find((project) => project.city === city && project.slug === slug);
+
 
