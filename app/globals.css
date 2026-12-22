@@ -35,8 +35,8 @@ h2{font-size:clamp(2.15rem,4vw,4.2rem);font-weight:540}
 
 .site-header{position:relative;z-index:40;height:88px;background:#0e0f11;color:#fff;border-bottom:1px solid #ffffff1a}
 .site-header-overlay{position:absolute;inset:0 0 auto;background:linear-gradient(to bottom,#000000a1,transparent);border:0}
-.header-inner{height:100%;display:flex;align-items:center;gap:20px}.brand{width:172px;flex:none}
-.brand img{width:100%;height:58px;object-fit:contain;object-position:left center}
+.header-inner{height:100%;display:flex;align-items:center;gap:20px}.brand-block{display:flex;align-items:center;gap:10px;flex:none}.brand{width:172px;flex:none}
+.brand img{width:100%;height:58px;object-fit:contain;object-position:left center}.brand-flags{display:flex;align-items:center;gap:5px;flex:none}.brand-flags svg{display:block;width:27px;height:19px;overflow:hidden;border-radius:3px;box-shadow:0 0 0 1px #ffffff36,0 2px 7px #0006}
 .desktop-nav{margin-left:auto;display:flex;align-items:center;gap:20px}.desktop-nav a{font-size:.84rem;color:#ffffffc7;transition:color .2s}
 .desktop-nav a:hover{color:#fff}.header-cta{height:44px;border-radius:999px;background:var(--brand-red);padding:0 20px}
 .header-cta:hover{background:#b52a39}.mobile-nav{display:none;margin-left:auto;position:relative}
@@ -165,7 +165,7 @@ h2{font-size:clamp(2.15rem,4vw,4.2rem);font-weight:540}
   .project-gallery-grid{grid-template-columns:1.3fr 1fr;grid-template-rows:repeat(3,220px)}.project-gallery-item-1{grid-row:1/3}.project-gallery-item-4{grid-column:1/-1}.project-path-heading{grid-template-columns:1fr;gap:16px}
 }
 @media(max-width:720px){
-  .site-shell{width:min(100% - 28px,1180px)}.section{padding:78px 0}.site-header{height:76px}.brand{width:136px}.brand img{height:48px}.header-inner{gap:10px}.language-switcher{gap:5px}.language-trigger{width:84px;padding-inline:10px!important}
+  .site-shell{width:min(100% - 28px,1180px)}.section{padding:78px 0}.site-header{height:76px}.brand-block{gap:7px}.brand{width:108px}.brand img{height:48px}.brand-flags{gap:3px}.brand-flags svg{width:20px;height:14px}.header-inner{gap:10px}.language-switcher{gap:5px}.language-trigger{width:78px;padding-inline:9px!important}.mobile-nav summary{width:40px;height:40px}
   .hero{min-height:880px;align-items:start}.hero-content{padding:160px 0 280px}.hero h1{font-size:clamp(3rem,15.3vw,5rem)}.hero-copy{margin-top:22px}
   .hero-actions{flex-direction:column;align-items:stretch}.hero-actions [data-slot=button]{width:100%}.hero-stats{grid-template-columns:1fr 1fr;padding-inline:14px}
   .hero-stats div,.hero-stats div:first-child{padding:18px 10px;border-bottom:1px solid #ffffff1f}.scroll-cue{display:none}
@@ -221,6 +221,8 @@ h2{font-size:clamp(2.15rem,4vw,4.2rem);font-weight:540}
 @media(max-width:620px){.floating-whatsapp{right:14px;bottom:14px;width:54px;padding:0;justify-content:center}.floating-whatsapp span{display:none}.project-page .floating-whatsapp{display:none}.project-watch-video{margin-top:18px}.admin-translation-box{grid-template-columns:1fr}.admin-translation-box>[data-slot=button]{grid-column:1;grid-row:auto;width:100%}.admin-city-translation{align-items:flex-start;flex-wrap:wrap}.admin-city-translation>[data-slot=button]{width:100%;margin-left:0}.admin-media-preview{grid-template-columns:1fr}.admin-media-preview .admin-media-cover{grid-column:auto}}
 
 @media(max-width:620px){.admin-choice-group{display:grid;grid-template-columns:1fr}.admin-choice-group button{width:100%}.admin-currency-preview{grid-template-columns:1fr 1fr}.admin-dimensions-grid{grid-template-columns:1fr}.admin-dimension-sign{height:18px}.admin-calculation-result{grid-column:auto}.admin-address-search{grid-template-columns:1fr}.admin-address-search>[data-slot=button]{width:100%}.admin-map-picker-canvas{height:280px}.admin-map-preview>.admin-map-summary{grid-template-columns:22px minmax(0,1fr)}.admin-map-summary>a{grid-column:2}.admin-editor-bottom{align-items:stretch;flex-direction:column}.admin-editor-bottom>[data-slot=button]{width:100%}}
+
+@media(max-width:380px){.header-inner{gap:8px}.brand-block{gap:5px}.brand{width:102px}.brand-flags svg{width:18px;height:13px}.language-switcher>svg{display:none}.language-trigger{width:70px!important}.mobile-nav summary{width:38px;height:38px}}
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero-video{display:none}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 

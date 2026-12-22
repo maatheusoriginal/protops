@@ -18,7 +18,7 @@ const dictionary = {
     common: { state: "Minas Gerais", projectImage: "Vista aérea de", cityImage: "Vista aérea de" },
     home: {
       eyebrow: "Desenvolvimento imobiliário desde 2003", title: "Territórios que viram", accent: "patrimônio.",
-      heroCopy: "Projetos que conectam visão, infraestrutura e desenvolvimento em Minas Gerais e nos Estados Unidos.",
+      heroCopy: "Projetos que conectam visão, infraestrutura e desenvolvimento no Brasil e nos Estados Unidos.",
       primary: "Conheça os empreendimentos", secondary: "Falar com a equipe", scroll: "Ir para as cidades",
       stats: [["2003", "Início da trajetória"], ["4 mil+", "Unidades em Uberlândia"], ["150+", "Projetos no Brasil e EUA"], ["3 cidades", "Portfólio regional"]],
       citiesEyebrow: "Onde estamos", citiesTitle: "Projetos conectados ao crescimento de cada cidade.",

@@ -11,14 +11,19 @@ import { cities, getCity, projects } from "@/lib/site-data";
 import { getCopy, getLocalizedCity, getLocalizedProject, getWhatsAppUrl, localePath, type Locale } from "@/lib/i18n";
 
 const featuredSlugs = ["golden-village", "bonanza", "park-sul", "vila-bela"];
+const cityOrder = new Map(cities.map((city, index) => [city.slug, index]));
 
 export async function HomePage({ locale }: { locale: Locale }) {
   const copy = getCopy(locale);
   const whatsappUrl = getWhatsAppUrl(locale);
   const [remoteCities, remoteFeatured] = await Promise.all([getPublicCmsCities(), getPublicCmsFeaturedProjects()]);
-  const localizedCities = remoteCities === undefined
+  const localizedCities = (remoteCities === undefined
     ? cities.map((city) => getLocalizedCity(city, locale))
-    : remoteCities.map((city) => cmsCityToSiteCity(city, locale));
+    : remoteCities.map((city) => cmsCityToSiteCity(city, locale)))
+    .sort((a, b) =>
+      (cityOrder.get(a.slug) ?? Number.MAX_SAFE_INTEGER) -
+      (cityOrder.get(b.slug) ?? Number.MAX_SAFE_INTEGER)
+    );
   const featured = remoteFeatured === undefined
     ? featuredSlugs
       .map((slug) => projects.find((project) => project.slug === slug))
